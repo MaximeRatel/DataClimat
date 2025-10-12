@@ -1,5 +1,15 @@
 version: "3.9"
 services:
+  dataclimat:
+    build: .
+    volumes:
+      - ./src:/app/src
+    environment:
+      - ENV=dev
+    depends_on:
+      - postgres
+      - minio
+
   postgres:
     image: postgres:15
     container_name: postgres_dataclimat
@@ -22,4 +32,7 @@ services:
       - "9000:9000"
       - "9001:9001"
     volumes:
-      - ./data/minio:/data      
+      - ./data/minio:/data
+
+volumes:
+  data:
